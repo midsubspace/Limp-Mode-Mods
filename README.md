@@ -10,6 +10,14 @@ Status: research and development; no playable release yet.
 - When disabled, prevent new breakdown jobs, associated messages and notifications, while preserving accepted jobs and history.
 - Add repair workshop and tuning shop jobs to the existing phone Jobs app, preserving ownership, payments and completion logic.
 
+## Career Customer Call
+
+Status: **v0.1.1 Stable**, user-confirmed on LIMP MODE 0.6904 (December 23, 2026).
+
+- [Source and installation](career_customer_call/README.md)
+- Call customers after completing repairs to schedule pickup three in-game minutes later.
+- Preserves original deadlines and normal collection and payment mechanics.
+
 ## Roadmap
 
 - v0.1.0: verify game hooks and implement settings toggle.
