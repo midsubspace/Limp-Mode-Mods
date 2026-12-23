@@ -18,6 +18,14 @@ Status: **v0.1.1 Stable**, user-confirmed on LIMP MODE 0.6904 (December 23, 2026
 - Call customers after completing repairs to schedule pickup three in-game minutes later.
 - Preserves original deadlines and normal collection and payment mechanics.
 
+## Career Remote Garage
+
+Status: **v0.1.1 Stable**, user-confirmed on LIMP MODE 0.6904.
+
+- [Source and installation](career_remote_garage/README.md)
+- Send eligible distant owned vehicles to garage storage for free using the Registry.
+- Native retrieval fees remain unchanged. Solo Career host only; unloaded vehicles excluded.
+
 ## Roadmap
 
 - v0.1.0: verify game hooks and implement settings toggle.
