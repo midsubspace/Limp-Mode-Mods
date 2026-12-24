@@ -15,3 +15,13 @@ func remove(id,n=1):
 	if count(id)<n: return false
 	items[id] -= n
 	return true
+func add(id,n=1):
+	items[id] = count(id)+n
+func add_used_entry(entry):
+	var ent = entry.duplicate(true)
+	ent["charge"] = float(entry.get("charge",-1.0))
+	ent["repair_share"] = clampf(float(entry.get("repair_share",0.0)),0,1)
+	if ent.get("children",[]).is_empty(): ent.erase("children")
+	if ent.get("fluids",{}).is_empty(): ent.erase("fluids")
+	if absf(float(ent.get("life_mult",1.0))-1.0)<=0.000001: ent.erase("life_mult")
+	used.append(ent)

@@ -14,3 +14,5 @@ func _choice_action(rows: Array, _title: String, _id: String, _slot: String) -> 
 		handlers[str(i)] = rows[i].action
 	return {"action":{"options":opts},"handlers":handlers}
 func _rows_for(_slot: String, _wheel: bool) -> Array: return []
+func _run(action: Dictionary) -> void:
+	_menu._start_action(action)

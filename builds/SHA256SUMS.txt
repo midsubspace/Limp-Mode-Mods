@@ -5,3 +5,4 @@ d7195b4318233b715c13c0ef2f523fb145f7cd675bb83aeb4c0b4325cbdfec81  Career-24-7-Cu
 b76a695faaba1b9f6320a3a587c7bf9b8a11ac43f618a63df5b376348072f425  Career-Job-Manager-v0.1.4-experimental.zip
 92cb0ec1336d45c01f4132238167124491d4de3862bde8ff5a271ff7e3976814  Career-Storage-Repair-v0.1.0-experimental.zip
 e3b5a2b3209969a49da19c2701719a0260606f55cc3384582c73cb423c5b4a7b  Career-Remote-Storage-v0.1.0-experimental.zip
+097258cc27ed37980e03c91acd49471d562cec02aee0847db0f60ed4b607f9e4  Career-Remote-Storage-v0.1.1-experimental.zip

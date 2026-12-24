@@ -1,6 +1,6 @@
 extends Node
 const RST = preload("res://stock.gd")
-const CAR = preload("res://patches/car_controller.gd")
+const CAR = preload("res://systems/vehicle/car_controller.gd")
 const PANEL = preload("res://patches/workshop_panel.gd")
 const MENU = preload("res://patches/interaction_menu.gd")
 var failures := 0
@@ -24,43 +24,77 @@ func _ready():
 	var bag = Inventory.new()
 	add_child(bag)
 	bag.items = {"toolbox":1}
+	car.bag = bag
 	var menu = MENU.new()
 	add_child(menu)
+	menu._car = car
+	menu._inventory = bag
 	var panel = PANEL.new()
 	panel._menu = menu
 	panel._car = car
 	panel._player = Player.new()
 	panel._player.inventory = bag
 	add_child(panel)
+	var plain = preload("res://systems/ui/interaction_menu.gd").new()
+	add_child(plain)
+	panel._menu = plain
+	check(panel._slot_rows("radiator").size()==1 and panel._slot_rows("radiator")[0].kind=="missing","no transaction hook: UI fails closed")
+	panel._menu = menu
 	var rows = panel._slot_rows("radiator")
 	check(rows.size()==3,"new and two used remote candidates, missing placeholder gone")
 	check(bag.count("spare_radiator")==0 and bag.used_parts().is_empty(),"preview never changes bag")
 	check(store.items.spare_radiator==2 and RunSave.states[id].items.spare_radiator==3,"preview never changes storage")
 	check(not menu.has_meta(RST.PREVIEW),"preview context cleared")
 	var new_action: Dictionary = rows[0].action
-	check(car._work_missing(new_action,bag)=="","native preflight accepts remote")
+	panel._menu=plain
+	panel._run(new_action)
+	check(plain._active.is_empty(),"stale visible option cannot dispatch without transaction hook")
+	panel._menu=menu
+	var bad_entry=entry.duplicate(true)
+	bad_entry["unknown_metadata"]=1
+	check(RST.normalized_used(bad_entry).is_empty(),"unknown used metadata fails closed")
+	menu._start_action(new_action)
+	check(menu._active.has(RST.KEY) and store.items.spare_radiator==2,"start does not debit")
+	menu._cancel_action()
+	check(store.items.spare_radiator==2 and bag.count("spare_radiator")==0,"cancel does not debit")
+	menu._discard_paused()
+	menu._start_action(new_action)
+	bag.items.erase("toolbox")
+	menu._finish_timed()
+	check(car.native_calls==0 and store.items.spare_radiator==2 and menu._active.is_empty(),"missing tool at completion: no debit or native dispatch")
+	bag.items["toolbox"]=1
+	menu._start_action(new_action)
+	menu.context_ok=false
+	menu._finish_timed()
+	check(car.native_calls==0 and store.items.spare_radiator==2,"context lost: no debit")
+	menu.context_ok=true
+	menu._start_action(new_action)
+	Net.host=false
+	menu._finish_timed()
+	check(car.native_calls==0 and store.items.spare_radiator==2,"authority lost during timer: no debit")
+	Net.host=true
 	bag.items["spare_radiator"]=1
-	var paid: Dictionary = car._pay_work(new_action,bag)
+	var paid: Dictionary = finish(menu,new_action)
 	check(not paid.is_empty() and bag.count("spare_radiator")==0 and store.items.spare_radiator==2,"personal first at completion")
-	paid=car._pay_work(new_action,bag)
+	paid=finish(menu,new_action)
 	check(not paid.is_empty() and store.items.spare_radiator==1 and not paid.has(RST.KEY),"workshop debit exactly once")
 	var used_action: Dictionary = {}
 	for row in rows:
 		if row.action.has("used_index") and row.action[RST.KEY].source.kind=="house":
 			used_action=row.action
 	check(not used_action.is_empty(),"unloaded owned house candidates")
-	paid=car._pay_work(used_action,bag)
+	paid=finish(menu,used_action)
 	check(paid.get("entry",{})==entry and RunSave.states[id].used.is_empty(),"exact used entry w/ condition life and fluids")
 	check(RunSave.states[id].containers[0].fill.oil==2.0 and RunSave.states[id].items.spare_radiator==3,"unrelated house state unchanged")
-	check(car._pay_work(used_action,bag).is_empty(),"stale used action cannot duplicate")
+	check(finish(menu,used_action).is_empty(),"stale used action cannot duplicate")
 	car.denied="denied"
-	check(car._pay_work(new_action,bag).is_empty() and store.items.spare_radiator==1,"native denial before debit")
+	check(finish(menu,new_action).is_empty() and store.items.spare_radiator==1,"native denial before debit")
 	car.denied=""
 	Net.host=false
-	check(car._pay_work(new_action,bag).is_empty() and store.items.spare_radiator==1,"guest blocked")
+	check(finish(menu,new_action).is_empty() and store.items.spare_radiator==1,"guest blocked")
 	Net.host=true
 	RunSave.career=false
-	check(car._pay_work(new_action,bag).is_empty(),"non-Career blocked")
+	check(finish(menu,new_action).is_empty(),"non-Career blocked")
 	RunSave.career=true
 	var house_action = new_action.duplicate(true)
 	house_action[RST.KEY].source = {"kind":"house","id":id,"plot":"home"}
@@ -71,11 +105,11 @@ func _ready():
 	chest.add_to_group("rp_house_chests")
 	chest.inventory.items = {"spare_radiator":2}
 	chest.inventory.locked = true
-	check(car._pay_work(house_action,bag).is_empty() and RunSave.states[id].items.spare_radiator==3,"locked live house never falls back to saved copy")
+	check(finish(menu,house_action).is_empty() and RunSave.states[id].items.spare_radiator==3,"locked live house never falls back to saved copy")
 	chest.inventory.locked = false
-	check(not car._pay_work(house_action,bag).is_empty() and chest.inventory.count("spare_radiator")==1 and RunSave.states[id].items.spare_radiator==3,"live chest debited instead of saved copy")
+	check(not finish(menu,house_action).is_empty() and chest.inventory.count("spare_radiator")==1 and RunSave.states[id].items.spare_radiator==3,"live chest debited instead of saved copy")
 	chest.free()
-	check(not car._pay_work(house_action,bag).is_empty() and RunSave.states[id].items.spare_radiator==2,"unloaded house new-part debit")
+	check(not finish(menu,house_action).is_empty() and RunSave.states[id].items.spare_radiator==2,"unloaded house new-part debit")
 	var placed = Chest.new()
 	placed.lot_id = "placed-key"
 	placed.plot = "shop"
@@ -84,14 +118,30 @@ func _ready():
 	placed.inventory.items = {"spare_radiator":2}
 	var placed_action = new_action.duplicate(true)
 	placed_action[RST.KEY].source = {"kind":"placed","id":"placed-key","plot":"shop"}
-	check(not car._pay_work(placed_action,bag).is_empty() and placed.inventory.count("spare_radiator")==1,"loaded owned placed chest debit")
+	check(not finish(menu,placed_action).is_empty() and placed.inventory.count("spare_radiator")==1,"loaded owned placed chest debit")
 	placed.blocked = true
-	check(car._pay_work(placed_action,bag).is_empty() and placed.inventory.count("spare_radiator")==1,"blocked placed chest unchanged")
+	check(finish(menu,placed_action).is_empty() and placed.inventory.count("spare_radiator")==1,"blocked placed chest unchanged")
 	bag.used.append(entry.duplicate(true))
-	check(car._pay_work(used_action,bag).get("entry",{})==entry and bag.used.is_empty(),"exact used copy in personal inventory wins")
+	check(finish(menu,used_action).get("entry",{})==entry and bag.used.is_empty(),"exact used copy in personal inventory wins")
 	RunSave.rp_plots.records.shop.owner="npc"
-	check(car._pay_work(new_action,bag).is_empty() and store.items.spare_radiator==1,"lost ownership blocked")
+	check(finish(menu,new_action).is_empty() and store.items.spare_radiator==1,"lost ownership blocked")
+	RunSave.rp_plots.records.shop.owner="career_team"
+	car.reject_after_stage = true
+	check(finish(menu,new_action).is_empty() and store.items.spare_radiator==0 and bag.count("spare_radiator")==1,"native failure after staging leaves one real part in bag")
+	car.reject_after_stage = false
+	check(not finish(menu,new_action).is_empty() and store.items.spare_radiator==0 and bag.count("spare_radiator")==0,"retry consumes carried copy without second remote debit")
+	check(finish(menu,new_action).is_empty() and store.items.spare_radiator==0,"depleted stock cannot duplicate")
+	bag.items["spare_radiator"]=1
+	var ordinary = new_action.duplicate(true)
+	ordinary.erase(RST.KEY)
+	check(not finish(menu,ordinary).is_empty() and bag.count("spare_radiator")==0,"unmarked native action still uses normal completion")
 	get_tree().quit(failures)
+func finish(menu, action: Dictionary) -> Dictionary:
+	menu.completed = {}
+	menu._start_action(action)
+	if not menu._active.is_empty():
+		menu._finish_timed()
+	return menu.completed
 class Player extends RefCounted:
 	var inventory: Inventory
 

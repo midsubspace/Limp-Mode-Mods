@@ -13,3 +13,5 @@
 Every build gets a commit and documentation update; stable promotion requires testing.
 
 - Remote Storage: live test individual replacement with new and used parts, exact condition, personal priority, missing tools, cancellation, save/reload, locked or inaccessible storage, and compatibility with Storage Repair. Consider batch, unloaded placed chests and engines only after verified native transaction paths.
+
+- Remote Storage 0.1.1 first verify both replacement targets compile and activate after restart (no CarController target). Test menu [Storage] options, one debit, cancel, late failure retained in bag, exact used metadata, save/reload and workshop coexistence. Stop on native error; do not promote.

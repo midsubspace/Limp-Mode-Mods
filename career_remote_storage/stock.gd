@@ -3,9 +3,9 @@ extends RefCounted
 ## inventory through its saved backing record.
 const TEAM := preload("res://systems/career/career_team.gd")
 const RIGHTS := preload("res://systems/drift/drift_rights.gd")
-const TAG := "[RemoteStorage 0.1.0]"
-const KEY := "crstorage_source_v1"
-const PREVIEW := "crstorage_preview_items_v1"
+const TAG := "[RemoteStorage 0.1.1]"
+const KEY := "crstorage_source_v011"
+const PREVIEW := "crstorage_preview_items_v011"
 
 static func allowed(node: Node) -> bool:
 	return is_instance_valid(node) and node.is_inside_tree() and RunSave.career_world() and (
@@ -251,3 +251,105 @@ static func take(node: Node, action: Dictionary) -> Dictionary:
 			RunSave.set_house_storage(id, state)
 	print(TAG, " withdrew ", action.get("part_id"), " from ", source["kind"], " ", id)
 	return paid
+
+# Known native used-entry fields. Allow absent default fields, but refuse
+# unknown or malformed metadata rather than silently dropping it.
+static func normalized_used(entry: Dictionary) -> Dictionary:
+	if not used_ok(entry):
+		return {}
+	for key in entry:
+		if key not in ["part_id", "condition", "charge", "repair_share", "children", "fluids", "life_mult"]:
+			return {}
+	for key in ["charge", "repair_share", "life_mult"]:
+		if entry.has(key) and not (entry[key] is float or entry[key] is int):
+			return {}
+	if not entry.get("fluids", {}) is Dictionary:
+		return {}
+	var canon := entry.duplicate(true)
+	canon["charge"] = float(entry.get("charge", -1.0))
+	canon["repair_share"] = float(entry.get("repair_share", 0.0))
+	if canon["repair_share"] < 0.0 or canon["repair_share"] > 1.0:
+		return {}
+	if canon.get("children", []).is_empty():
+		canon.erase("children")
+	if canon.get("fluids", {}).is_empty():
+		canon.erase("fluids")
+	if absf(float(canon.get("life_mult", 1.0)) - 1.0) <= 0.000001:
+		canon.erase("life_mult")
+	return canon
+
+# Stage only after all preflight checks and an exact authoritative debit.
+# Native add/add_used_entry is intentionally unconditional (also used for
+# native refunds); consumption occurs synchronously immediately afterward.
+# If native refuses later, the real part remains in, or is refunded to,
+# the bag by the game's ordinary logic. Never fabricate a source refund.
+static func stage_for_native(node: Node, car: Node, action: Dictionary, bag: Inventory) -> Dictionary:
+	if not allowed(node) or not valid_bag(bag) or not is_instance_valid(car) \
+			or not car.call("is_books_authority") or car.call("_local_inventory") != bag \
+			or not available(node, action, bag):
+		return {}
+	var native := action.duplicate(true)
+	native.erase(KEY)
+	var is_used := action.has("used_index")
+	var local_index := -1
+	var expected: Dictionary = {}
+	var canon: Dictionary = {}
+	var items: Dictionary = {}
+	var used: Array = []
+	if is_used:
+		expected = action[KEY]["entry"]
+		canon = normalized_used(expected)
+		if canon.is_empty():
+			return {}
+		local_index = find_exact(bag.used_parts(), expected)
+		used.append(expected)
+		native["used_index"] = 0
+	else:
+		items[String(action["item"])] = 1
+	var dummy := preview(bag, items, used)
+	var reason: String = car.call("_work_missing", native, dummy)
+	dummy.free()
+	if not reason.is_empty():
+		print(TAG, " native preflight: ", reason)
+		RunSave.hud_notice.emit(reason)
+		return {}
+	var worker: int = node.multiplayer.get_unique_id() if Net.active else 0
+	reason = car.call("_work_denied_reason", native, worker)
+	if not reason.is_empty():
+		print(TAG, " native denial: ", reason)
+		RunSave.hud_notice.emit(reason)
+		return {}
+	if is_used and local_index >= 0:
+		native["used_index"] = local_index
+		return native
+	if not is_used and bag.count(String(action["item"])) > 0:
+		return native
+	# Verify native used-entry normalization on a detached bag before
+	# withdrawing. Exact source matching still uses the original entry.
+	if is_used:
+		var trial := Inventory.new()
+		trial.add_used_entry(expected)
+		var result: Array = trial.used_parts()
+		trial.free()
+		if result.size() != 1 or normalized_used(result[0]) != canon:
+			return {}
+	var paid := take(node, action)
+	if paid.is_empty():
+		return {}
+	if is_used:
+		var index: int = bag.used_parts().size()
+		bag.add_used_entry(paid["entry"])
+		var actual: Array = bag.used_parts()
+		if index >= actual.size() or normalized_used(actual[index]) != canon:
+			printerr(TAG, " unexpected native bag change; no installation, inspect bag")
+			return {}
+		native["used_index"] = index
+	else:
+		var id := String(action["item"])
+		var before: int = bag.count(id)
+		bag.add(id, 1)
+		if bag.count(id) != before + 1:
+			printerr(TAG, " unexpected native bag quantity; no installation, inspect bag")
+			return {}
+	print(TAG, " staged one real part for native payment")
+	return native
