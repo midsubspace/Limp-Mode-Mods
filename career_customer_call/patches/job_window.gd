@@ -2,6 +2,7 @@ extends "res://systems/career/workshop/career_job_window.gd"
 
 const CCC_UI_KEY := "ccc_pickup_h"
 var _ccc_call: Button
+var _ccc_extend_button: Button
 var _ccc_last_status: String = ""
 
 func _ready() -> void:
@@ -15,6 +16,15 @@ func _ready() -> void:
 	_close.get_parent().add_child(_ccc_call)
 	_close.get_parent().move_child(_ccc_call, _close.get_index())
 	_ccc_call.pressed.connect(_ccc_pressed)
+	_ccc_extend_button = Button.new()
+	_ccc_extend_button.name = "ExtendCustomerDeadline"
+	_ccc_extend_button.theme_type_variation = _close.theme_type_variation
+	_ccc_extend_button.text = "CALL CUSTOMER (+24H)"
+	_ccc_extend_button.tooltip_text = "Contact the customer to extend the promised pickup deadline by 24 in-game hours."
+	_ccc_extend_button.visible = false
+	_close.get_parent().add_child(_ccc_extend_button)
+	_close.get_parent().move_child(_ccc_extend_button, _close.get_index())
+	_ccc_extend_button.pressed.connect(_ccc_extend_pressed)
 
 func _ccc_view_entry(e: Dictionary) -> Dictionary:
 	# Only the clipboard shows the earlier pickup appointment. The original
@@ -30,6 +40,10 @@ func _pickup(e: Dictionary) -> String:
 
 func _bottom(e: Dictionary) -> void:
 	super(_ccc_view_entry(e))
+	if is_instance_valid(_ccc_extend_button):
+		_ccc_extend_button.visible = false
+		if _kind == KIND_CAR and not e.is_empty() and is_instance_valid(_book) and _book.has_method("ccc_extend_status"):
+			_ccc_extend_button.visible = String(_book.call("ccc_extend_status", _job_id)) == "available"
 	if _ccc_call == null:
 		return
 	_ccc_call.visible = false
@@ -65,3 +79,10 @@ func _ccc_log_status(status: String) -> void:
 	_ccc_last_status = signature
 	print("[CCC] order ", _job_id, " status=", status,
 		" net=", Net.active, " host=", (not Net.active or Net.is_host()))
+
+func _ccc_extend_pressed() -> void:
+	if not is_instance_valid(_book) or not _book.has_method("ccc_request_extension"):
+		return
+	if bool(_book.call("ccc_request_extension", _job_id)):
+		_render()
+		_close.grab_focus()

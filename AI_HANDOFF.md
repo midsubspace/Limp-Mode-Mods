@@ -1,15 +1,16 @@
 # Start here in a new chat
 
 Repository: https://github.com/midsubspace/Limp-Mode-Mods
-Read README.md, BUILD_STATUS.md, DESIGN.md, ROADMAP.md and each mod's README/changelog before changing code. User Quinn wants every build committed as developed, even experimental builds, and documentation updated for continuity. Everything must remain free.
+Read README.md, BUILD_STATUS.md, DESIGN.md, ROADMAP.md and the relevant mod README/CHANGELOG before changing code. Quinn requests every build committed as developed, including experimental/failed builds when an artifact exists, with design notes and handoff updates. All software and hosting must remain free. Keep version history. Do not mark stable without explicit live test confirmation.
 
-Latest game target 0.6904. Use supplied modkit and game source for verification, not guesses. Do not publish proprietary PCKs, saves, or logs. Keep mod folder names stable. Preserve native authority and payment checks.
+The initial latest-only import is organized in top-level mod folders and builds/; the SHA256SUMS file identifies original ZIP bytes. Do not regenerate an existing archive. Customer Call v0.1.1 remains available in previous Git history; Remote Garage v0.1.1 stays stable. Current game target 0.6904, but Job Manager and Teleport archives declare 0.6903. Do not silently change target manifests. Use supplied modkit and game source for local verification, never upload proprietary PCKs, game scripts, private saves or logs. Keep mod IDs stable; preserve native authority, payment, inventory checks and the native house-job toggle.
 
-Current priorities:
-1. Customer Call 0.2.1: test past original deadline, actual pickup, review and reload persistence. 0.2.0 displayed extended deadline but customer still collected early/late penalty; fix targets separate accepted-job expiration timer.
-2. Remote Shopping 0.3.0: live test combined catalogs, cart checkout, filters and known job requirements. 0.2.2 purchase confirmed. Isolated tests reported passed for 0.3.0, not live.
-3. 24/7 Customers 0.1.1: test overnight arrivals, not just startup.
-4. Job Manager 0.1.4 and Teleport 0.1.1: backfill exact source and verify latest destinations.
-5. Remote Garage 0.1.1 already stable.
+## Next work
+1. Customer Call 0.2.1: test past original deadline and original accepted-job expiry, pickup, review and reload persistence. 0.2.0 extended displayed date but customer still collected early/late; 0.2.1 synchronizes separate expiry watchdog. Manual-only legacy extensions cannot be reliably identified.
+2. Remote Shopping 0.3.0: test all-store catalog, search and filters, owned car/job selection, cart quantities and totals, mixed-store sequential checkout, rejection rollback and retained unpurchased units. 0.2.2 native purchases confirmed on solo host. Do not bypass native buy validation or reveal undiagnosed parts. Cart is session-memory; cap 50 offer units.
+3. 24/7 Customers 0.1.1: startup override reported; test overnight customer arrivals and broader native business-hour effects.
+4. Job Manager 0.1.4: user reported working, but verify house customer arrivals independently of breakdown toggle; inspect [CJM DIAG] logs. Workshop/tuning Jobs phone integration remains pending.
+5. Teleport 0.1.1: test Starter Home in Coms Camdem and return, keep solo and map guards.
+6. Remote Garage 0.1.1: stable; loaded eligible owned vehicles only. Investigate unloaded vehicle support using verified APIs, not direct save manipulation.
 
-Backfill outstanding exact local archives/source; do not reconstruct from memory or claim a commit without checking it. See BUILD_STATUS.md. Keep tested and experimental status distinct.
+For each next build: record changes and limitations, increment manifest version deliberately, retain original mod ID, validate ZIP and local tests, upload exact files and docs to GitHub, verify the branch/tree and report commit hash. Experimental is not stable. Do not invent live testing.

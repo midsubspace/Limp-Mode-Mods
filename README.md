@@ -1,37 +1,19 @@
 # LIMP MODE Mods
 
-Free, independent community mods for LIMP MODE.
+Free, independent community mods. Back up saves before testing; install only one version of each mod ID. Script mods may disable achievements/leaderboards. Use the ZIP and its README for installation. No proprietary game files are distributed.
 
-## Career Job Manager
+## Latest archived builds
+| Mod | Version | Manifest game target | Download | Testing status |
+|---|---|---|---|---|
+| [Career Job Manager](career_job_manager/README.md) | 0.1.4 Experimental | 0.6903 | [ZIP](builds/Career-Job-Manager-v0.1.4-experimental.zip) | Diagnostic build reported working; house-job cause and workshop/tuning integration remain open. |
+| [Career Teleport](career_teleport/README.md) | 0.1.1 Experimental | 0.6903 | [ZIP](builds/Career-Teleport-v0.1.1-experimental.zip) | v0.1.0 worked; new Starter Home destination awaits live test. |
+| [Career Customer Call](career_customer_call/README.md) | 0.2.1 Experimental | 0.6904 | [ZIP](builds/Career-Customer-Call-v0.2.1-experimental.zip) | Deadline watchdog fix awaits live test; v0.1.1 previously confirmed stable. |
+| [Career Remote Garage](career_remote_garage/README.md) | 0.1.1 Stable | 0.6904 | Existing source | Stable, user-confirmed; existing source unchanged. |
+| [Career 24/7 Customers](career_24_7_customers/README.md) | 0.1.1 Experimental | 0.6904 | [ZIP](builds/Career-24-7-Customers-v0.1.1-experimental.zip) | Startup/override reported; overnight arrivals unverified. |
+| [Career Remote Shopping](career_remote_shopping/README.md) | 0.3.0 Experimental | 0.6904 | [ZIP](builds/Career-Remote-Shopping-v0.3.0-experimental.zip) | Isolated tests passed; live test pending; v0.2.2 purchases worked. |
 
-Status: research and development; no playable release yet.
+The ZIPs and extracted source under the mod directories are the exact builds originally supplied. Target 0.6903 manifests have not been changed to claim 0.6904 compatibility. The latest source may be experimental: the [previous stable Customer Call v0.1.1 source](https://github.com/midsubspace/Limp-Mode-Mods/tree/7f880181c3340d261404d89f29493d6df438c193/career_customer_call) is preserved in Git history. Remote Shopping v0.2.2 was user-confirmed but its older ZIP is not part of this latest-only import. Remote Garage v0.1.1 remains unchanged.
 
-- Add a persistent, default-on Breakdown Jobs toggle to phone Settings.
-- When disabled, prevent new breakdown jobs, associated messages and notifications, while preserving accepted jobs and history.
-- Add repair workshop and tuning shop jobs to the existing phone Jobs app, preserving ownership, payments and completion logic.
+[ZIP SHA-256 checksums](builds/SHA256SUMS.txt) · [Build status](BUILD_STATUS.md) · [Design](DESIGN.md) · [Roadmap](ROADMAP.md) · [Start a new chat](AI_HANDOFF.md)
 
-## Career Customer Call
-
-Status: **v0.1.1 Stable**, user-confirmed on LIMP MODE 0.6904 (December 23, 2026).
-
-- [Source and installation](career_customer_call/README.md)
-- Call customers after completing repairs to schedule pickup three in-game minutes later.
-- Preserves original deadlines and normal collection and payment mechanics.
-
-## Career Remote Garage
-
-Status: **v0.1.1 Stable**, user-confirmed on LIMP MODE 0.6904.
-
-- [Source and installation](career_remote_garage/README.md)
-- Send eligible distant owned vehicles to garage storage for free using the Registry.
-- Native retrieval fees remain unchanged. Solo Career host only; unloaded vehicles excluded.
-
-## Roadmap
-
-- v0.1.0: verify game hooks and implement settings toggle.
-- v0.2.0: suppress breakdown generation and related messages.
-- v0.3.0: integrate repair workshop jobs.
-- v0.4.0: integrate tuning shop jobs.
-- v1.0.0: compatibility testing and stable release.
-
-All tools and mods must remain free. Do not redistribute proprietary game archives. Existing phone app modification and job-generation hooks require source verification before implementation. Keep original saves and game files intact.
+Commit every future build with its exact archive, source, changelog, test status and handoff notes. No stable promotion without live user confirmation. Everything stays free.

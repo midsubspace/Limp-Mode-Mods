@@ -1,0 +1,5 @@
+a2b164664f6c877a75521d97a71d26b3ab5d1e7450496c51718319c07750496a  Career-Customer-Call-v0.2.1-experimental.zip
+dea56f18f10e00d9f2ccbde6d777b3065607655298f8ed9a8d1beef6bff7a2b5  Career-Teleport-v0.1.1-experimental.zip
+f185ee61792b3d74add39542cfa2e4e6a6442a0d59381e823b4366bcd37c8a09  Career-Remote-Shopping-v0.3.0-experimental.zip
+d7195b4318233b715c13c0ef2f523fb145f7cd675bb83aeb4c0b4325cbdfec81  Career-24-7-Customers-v0.1.1-experimental.zip
+b76a695faaba1b9f6320a3a587c7bf9b8a11ac43f618a63df5b376348072f425  Career-Job-Manager-v0.1.4-experimental.zip

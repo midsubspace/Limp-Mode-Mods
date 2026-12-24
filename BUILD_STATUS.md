@@ -1,12 +1,12 @@
 # Build status (2026-12-23)
 
-| Mod | Latest local build | Test status |
-|---|---|---|
-| Career Job Manager | 0.1.4 | User confirmed diagnostic build working |
-| Career Teleport | 0.1.1 | Original teleport works; added destination needs confirmation |
-| Career Customer Call | 0.2.1 | Deadline expiration fix pending live test; 0.1.1 stable |
-| Career Remote Garage | 0.1.1 | Stable, already committed |
-| Career 24/7 Customers | 0.1.1 | Startup and override confirmed; overnight arrivals pending |
-| Career Remote Shopping | 0.3.0 | Experimental; 0.2.2 purchase confirmed |
+| Mod | Version | Declared game target | Repository artifact | Testing status |
+|---|---|---|---|---|
+| [Career Job Manager](career_job_manager/README.md) | 0.1.4 Experimental | 0.6903 | [ZIP](builds/Career-Job-Manager-v0.1.4-experimental.zip) | Diagnostic build reported working; house-job cause and workshop/tuning integration remain open. |
+| [Career Teleport](career_teleport/README.md) | 0.1.1 Experimental | 0.6903 | [ZIP](builds/Career-Teleport-v0.1.1-experimental.zip) | v0.1.0 worked; new Starter Home destination awaits live test. |
+| [Career Customer Call](career_customer_call/README.md) | 0.2.1 Experimental | 0.6904 | [ZIP](builds/Career-Customer-Call-v0.2.1-experimental.zip) | Deadline watchdog fix awaits live test; v0.1.1 previously confirmed stable. |
+| [Career Remote Garage](career_remote_garage/README.md) | 0.1.1 Stable | 0.6904 | Existing source | Stable, user-confirmed; existing source unchanged. |
+| [Career 24/7 Customers](career_24_7_customers/README.md) | 0.1.1 Experimental | 0.6904 | [ZIP](builds/Career-24-7-Customers-v0.1.1-experimental.zip) | Startup/override reported; overnight arrivals unverified. |
+| [Career Remote Shopping](career_remote_shopping/README.md) | 0.3.0 Experimental | 0.6904 | [ZIP](builds/Career-Remote-Shopping-v0.3.0-experimental.zip) | Isolated tests passed; live test pending; v0.2.2 purchases worked. |
 
-Local build versions are not proof of publication. Source/archive backfill remains pending until exact files are committed and verified. Never label an experimental build stable merely because it compiles.
+The five experimental ZIPs were imported without rebuilding, together with their exact extracted source and original per-mod changelogs. The filename suffix (1) from the uploaded duplicates was removed from the GitHub paths only; archive bytes are unchanged. ZIP integrity passed for all five. See [SHA256SUMS](builds/SHA256SUMS.txt). Remote Garage was already committed; no replacement archive requested. Stable Customer Call v0.1.1 remains accessible through [previous stable source](https://github.com/midsubspace/Limp-Mode-Mods/tree/7f880181c3340d261404d89f29493d6df438c193/career_customer_call). Older per-mod README/changelog verification wording reflects the original archived build; this page records later user feedback, not new in-game testing. No new gameplay validation was performed in this transfer.

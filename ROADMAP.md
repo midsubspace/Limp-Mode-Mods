@@ -1,6 +1,6 @@
 # Roadmap
 
-- Backfill all existing build source and version history; verify commits.
+- Latest-only source and ZIP backfill: imported five experimental archives; retain earlier Git history. Future builds must be committed as developed. Check BUILD_STATUS.md before beginning work.
 - Customer Call: verify actual deadline, late reviews, persistence and early pickup.
 - Remote Shopping: verify v0.3.0 combined stores, quantity/cart, checkout interruption, compatibility and missing parts filters. Improve only after live evidence.
 - 24/7 Customers: confirm overnight arrivals and global side effects.

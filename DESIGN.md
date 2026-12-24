@@ -1,6 +1,6 @@
 # Mod design
 
-Target game 0.6904, Godot 4.7. Free independent mods; never redistribute proprietary game archives or modify original game files. Use permitted script replacements and native transactions; do not replace protected banking/authority scripts. Keep stable folder IDs. Back up saves and test solo host first.
+Current game target 0.6904; Teleport 0.1.1 and Job Manager 0.1.4 retain their original 0.6903 manifests. Check actual engine and loader version before compiling. Remote Shopping 0.3.0 was checked using an isolated Godot 4.8 mock harness. Free independent mods; never redistribute proprietary game archives or modify original game files. Use permitted script replacements and native transactions; do not replace protected banking/authority scripts. Keep stable folder IDs. Back up saves and test solo host first.
 
 ## Modules
 - Job Manager: breakdown toggle and diagnostics, separate native house customer setting; preserve accepted jobs.
@@ -12,3 +12,10 @@ Target game 0.6904, Godot 4.7. Free independent mods; never redistribute proprie
 
 ## Development workflow
 Commit every build, including experimental and failed builds, with exact source, version, changelog, design notes and handoff updates. Stable status requires live user testing. Preserve previous working versions through Git history. Record evidence and limitations; verify branch head after writing.
+
+## Artifact layout
+- The top-level mod directories contain exact extracted source of the current imported build; their README and CHANGELOG are the original archive copies.
+- `builds/` stores original installable ZIP bytes by canonical versioned filename and SHA-256 checksum. Keep one latest archive per initial backfill request; preserve all future build versions in Git history and versioned paths.
+- Older stable source stays in prior commits. Use [BUILD_STATUS.md](BUILD_STATUS.md) to distinguish build publication from release readiness.
+- Never include extracted game scripts, PCKs, modkit, private saves or player logs. Use game source only for local compatibility research.
+- All imports should validate the ZIP and source/ZIP correspondence; check pushed tree blob hashes against local Git blob hashes.
