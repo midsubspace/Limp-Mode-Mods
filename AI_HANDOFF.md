@@ -13,4 +13,6 @@ The initial latest-only import is organized in top-level mod folders and builds/
 5. Teleport 0.1.1: test Starter Home in Coms Camdem and return, keep solo and map guards.
 6. Remote Garage 0.1.1: stable; loaded eligible owned vehicles only. Investigate unloaded vehicle support using verified APIs, not direct save manipulation.
 
+7. Storage Repair 0.1.0 Experimental: real game source reviewed; mock tests pass. Button injected at storage_panel._chest_bar parent. Career solo host can have Net.active=true; require no peers, host authority. Verify screenshot home chest, press, close/reopen, save/restart, compare condition, charge, fluids/quantity and bag. Logs prefix [StorageRepair 0.1.0]. Workshop uses native career book write; house/placed uses Inventory._after_change and native keeper. No protected replacements, no proprietary files. Do not mark stable before Quinn confirms.
+
 For each next build: record changes and limitations, increment manifest version deliberately, retain original mod ID, validate ZIP and local tests, upload exact files and docs to GitHub, verify the branch/tree and report commit hash. Experimental is not stable. Do not invent live testing.

@@ -8,4 +8,6 @@
 - Job Manager: validate breakdown toggle and house/workshop job integration.
 - Remote Garage: investigate unloaded vehicles only through supported APIs.
 
+- Storage Repair: test button on starter house storage, placed chest and owned workshop, battery voltage and nested parts, save/reload, unchanged bag and fluids, keyboard/controller navigation; investigate logs before stable promotion.
+
 Every build gets a commit and documentation update; stable promotion requires testing.

@@ -3,3 +3,4 @@ dea56f18f10e00d9f2ccbde6d777b3065607655298f8ed9a8d1beef6bff7a2b5  Career-Telepor
 f185ee61792b3d74add39542cfa2e4e6a6442a0d59381e823b4366bcd37c8a09  Career-Remote-Shopping-v0.3.0-experimental.zip
 d7195b4318233b715c13c0ef2f523fb145f7cd675bb83aeb4c0b4325cbdfec81  Career-24-7-Customers-v0.1.1-experimental.zip
 b76a695faaba1b9f6320a3a587c7bf9b8a11ac43f618a63df5b376348072f425  Career-Job-Manager-v0.1.4-experimental.zip
+92cb0ec1336d45c01f4132238167124491d4de3862bde8ff5a271ff7e3976814  Career-Storage-Repair-v0.1.0-experimental.zip
