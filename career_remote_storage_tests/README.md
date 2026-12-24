@@ -1,0 +1,2 @@
+# Isolated transaction harness
+Run `bash career_remote_storage_tests/run.sh` from the repository root with Godot 4.8 (or set GODOT). This copies the original mod patches to a disposable test project, rewriting mod:// to res:// for the mock loader. All native stand-ins here are small original mocks, not game source. Checks source resolution and debit, priority, stale used identity, preservation, preview isolation, denial, authority and ownership. Does not run LIMP MODE or verify native loader, live UI, real persistence or refund callbacks.

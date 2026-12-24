@@ -9,8 +9,12 @@
 | [Career 24/7 Customers](career_24_7_customers/README.md) | 0.1.1 Experimental | 0.6904 | [ZIP](builds/Career-24-7-Customers-v0.1.1-experimental.zip) | Startup/override reported; overnight arrivals unverified. |
 | [Career Remote Shopping](career_remote_shopping/README.md) | 0.3.0 Experimental | 0.6904 | [ZIP](builds/Career-Remote-Shopping-v0.3.0-experimental.zip) | Isolated tests passed; live test pending; v0.2.2 purchases worked. |
 | [Career Storage Repair](career_storage_repair/README.md) | 0.1.0 Experimental | 0.6904 | [ZIP](builds/Career-Storage-Repair-v0.1.0-experimental.zip) | Native source reviewed; 17 headless mock checks passed; live testing pending. |
+| [Career Remote Storage](career_remote_storage/README.md) | 0.1.0 Experimental | 0.6904 | [ZIP](builds/Career-Remote-Storage-v0.1.0-experimental.zip) | 21 isolated headless checks passed; live integration pending. |
 
 The five experimental ZIPs were imported without rebuilding, together with their exact extracted source and original per-mod changelogs. The filename suffix (1) from the uploaded duplicates was removed from the GitHub paths only; archive bytes are unchanged. ZIP integrity passed for all five. See [SHA256SUMS](builds/SHA256SUMS.txt). Remote Garage was already committed; no replacement archive requested. Stable Customer Call v0.1.1 remains accessible through [previous stable source](https://github.com/midsubspace/Limp-Mode-Mods/tree/7f880181c3340d261404d89f29493d6df438c193/career_customer_call). Older per-mod README/changelog verification wording reflects the original archived build; this page records later user feedback, not new in-game testing. No new gameplay validation was performed in this transfer.
 
 ## Storage Repair 0.1.0
 Newly built, not imported. Native 0.6904 storage source and modkit reviewed. Headless Godot 4.8 mock tests passed (17 checks, including direct inventory and workshop book routes). ZIP integrity and source equality checked; live storage UI, actual save/reload, gamepad and mod interaction remain unverified. No stable promotion.
+
+## Remote Storage 0.1.0
+Native game 0.6904 and modkit reviewed; 21 isolated Godot 4.8 mock checks passed. ZIP CRC and exact source correspondence verified. Actual game loader, UI, persistence, native refund behavior and cross-mod compatibility remain unverified. Experimental only. Reproduce with `bash career_remote_storage_tests/run.sh`.

@@ -11,3 +11,5 @@
 - Storage Repair: test button on starter house storage, placed chest and owned workshop, battery voltage and nested parts, save/reload, unchanged bag and fluids, keyboard/controller navigation; investigate logs before stable promotion.
 
 Every build gets a commit and documentation update; stable promotion requires testing.
+
+- Remote Storage: live test individual replacement with new and used parts, exact condition, personal priority, missing tools, cancellation, save/reload, locked or inaccessible storage, and compatibility with Storage Repair. Consider batch, unloaded placed chests and engines only after verified native transaction paths.
