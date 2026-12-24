@@ -1,0 +1,8 @@
+config_version=5
+[application]
+run/main_scene="res://test.tscn"
+[autoload]
+Net="*res://net.gd"
+RunSave="*res://save.gd"
+[rendering]
+renderer/rendering_method="gl_compatibility"

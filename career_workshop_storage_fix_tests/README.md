@@ -1,0 +1,2 @@
+# Mock test harness
+From repository root run `bash career_workshop_storage_fix_tests/run.sh` with Godot 4.8 (or set GODOT). Authored minimal stand-ins test the actual mod logic for both grids, redraw coalescing, exact mock deposit/retrieval, scope, ownership, keeper/bag identity, capacity refusal, and close. This does not load the real game or verify live native transfers. No native game files included.
